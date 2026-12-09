@@ -176,7 +176,6 @@ You can now interact with the real-time chat app and start messaging!
 ---
 
 
-
 ### 🤝 Contributing
 
 
