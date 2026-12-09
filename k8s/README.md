@@ -265,3 +265,91 @@ Once the services are running, you can access the app at [http://localhost:8080]
 ## 🎉 Conclusion
 
 Congratulations! You’ve successfully deployed the **Full-Stack Chat Application** using **Kubernetes (via Kind)** or **Docker Compose**. Whether you're using Kubernetes for a more robust, scalable solution or Docker Compose for a simpler local setup, your chat app is now running!
+
+
+
+-----------------------------------------------------------------
+# Install kubernetes
+1. Install dependencies
+```
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl gnupg
+```
+
+2. Add Kubernetes signing key
+```
+sudo mkdir -p -m 755 /etc/apt/keyrings
+
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.35/deb/Release.key | \
+sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+sudo chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+```
+
+3. Add the Kubernetes repository
+```
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.35/deb/ /' | \
+sudo tee /etc/apt/sources.list.d/kubernetes.list
+```
+
+4. Install kubectl
+```
+sudo apt-get update
+sudo apt-get install -y kubectl
+
+```
+
+5. Verify
+```
+kubectl version --client
+kubectl config get-contexts
+```
+
+# Next: Connect to EKS
+
+1. Create a dedicated IAM user in Floci
+```
+aws iam create-user \
+  --user-name kubectl-admin \
+  --endpoint-url http://localhost:4566
+```
+
+Create a key:
+```
+aws iam create-access-key \
+  --user-name kubectl-admin \
+  --endpoint-url http://localhost:4566
+```
+
+2. Configure a separate profile
+```
+aws configure --profile floci-k8s
+```
+Set the Floci endpoint:
+```
+aws configure set endpoint_url http://localhost:4566 --profile floci-k8s
+```
+Verify
+```
+aws sts get-caller-identity --profile floci-k8s
+```
+
+3. Update kubeconfig with that profile
+```
+aws eks update-kubeconfig \
+  --region us-east-1 \
+  --name devops-eks-lab \
+  --profile floci-k8s
+```
+
+```
+aws eks get-token \
+  --cluster-name devops-eks-lab \
+  --region us-east-1 \
+  --profile floci-k8s
+
+```
+
+
+```kubectl get nodes
+```
