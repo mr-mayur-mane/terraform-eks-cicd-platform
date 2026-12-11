@@ -335,6 +335,13 @@ aws sts get-caller-identity --profile floci-k8s
 ```
 
 3. Update kubeconfig with that profile
+
+### Unset aws credentials
+```
+unset AWS_ACCESS_KEY_ID
+unset AWS_SECRET_ACCESS_KEY
+unset AWS_SESSION_TOKEN
+```
 ```
 aws eks update-kubeconfig \
   --region us-east-1 \
@@ -350,6 +357,6 @@ aws eks get-token \
 
 ```
 
-
-```kubectl get nodes
+```
+kubectl get nodes
 ```
